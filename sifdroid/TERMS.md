@@ -8,7 +8,7 @@ nav_order: 7
 # Terms of Use for Sifdroid
 
 **First published:** 2026-09-15<br>
-**Last updated:** 2026-10-07
+**Last updated:** 2026-11-30
 
 These Terms of Use ("Terms") cover your use of the Sifdroid Android app ("Sifdroid", "the app"). "We" and "us" mean Twius, the developer of Sifdroid. Sifdroid keeps a record of the accounts, income, expenses, transfers, investment holdings, and assets that you enter yourself, and it stores them on your device.
 
@@ -87,6 +87,8 @@ You are responsible for what you enter. Keeping your device secure is up to you.
 
 Sifdroid is free to use for everyday budgeting. Investments, assets, and recurring transactions are part of a paid unlock called Sifdroid Pro. Sifdroid Pro is a single one-time purchase, not a subscription, and it does not renew.
 
+A new install includes a free trial of Sifdroid Pro for 14 days from the day the app was installed. Nothing is charged automatically when it ends, because there is no subscription. After the trial you keep everything you added. You can still view it and remove it, and recurring transactions you set up keep running. Adding and editing investments and assets, and setting up new recurring transactions, wait for the purchase. Stock and crypto prices stay at the last value the app fetched until you buy Sifdroid Pro, so investment values and the net worth that includes them can fall out of date. Earnings reminders stop too. A backup carries the trial's start date, so importing one made on an earlier install does not start a new trial.
+
 - Google Play handles the payment, not us. We never see your card details.
 - Within 48 hours of buying, you can ask Google Play for a refund. After that, contact us. We will refund you where the law requires, for example if Sifdroid Pro does not work as described.
 - The purchase belongs to your Google account rather than to the installed app. It survives uninstalling, and you can restore it from inside the app.
@@ -96,7 +98,7 @@ If something you bought does not unlock, try **Restore purchase** in the app fir
 
 ## 8. Open-source components {#open-source}
 
-Sifdroid includes open-source software written by other people: mainly Google's AndroidX and Material Components libraries and Kotlin and its coroutines library from JetBrains, under the Apache License 2.0, along with smaller components under licences such as MIT and BSD. Google's Play Billing library and the Google Play services components it uses are not open source. Google provides them under its own terms, the Android Software Development Kit License. Some smaller libraries that come with them, such as Google's event-reporting library, are open source under the Apache License 2.0. Each component keeps its own licence, and nothing in these Terms takes away a right those licences give you.
+Sifdroid includes open-source software written by other people: mainly Google's AndroidX and Material Components libraries and Kotlin and its coroutines library from JetBrains, under the Apache License 2.0, along with smaller components under licences such as MIT and BSD. The app's typeface, Nunito, is under the SIL Open Font License 1.1. Google's Play Billing library and the Google Play services components it uses are not open source. Google provides them under its own terms, the Android Software Development Kit License. Some smaller libraries that come with them, such as Google's event-reporting library, are open source under the Apache License 2.0. Each component keeps its own licence, and nothing in these Terms takes away a right those licences give you.
 
 The list of components and their licence texts are in the app under **Settings**, in the **App info** section, as **Open source licenses**.
 

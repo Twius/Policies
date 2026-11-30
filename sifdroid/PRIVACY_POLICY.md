@@ -8,7 +8,7 @@ nav_order: 6
 # Privacy Policy for Sifdroid
 
 **First published:** 2026-06-04<br>
-**Last updated:** 2026-11-01
+**Last updated:** 2026-11-30
 
 Sifdroid is a personal-finance documentation app: it records the accounts, income, expenses, transfers, investment holdings, and assets that you enter yourself. It does not execute trades or payments. This Privacy Policy explains how it handles your information. "We" and "us" mean Twius, the developer of Sifdroid.
 
@@ -41,10 +41,10 @@ Everything Sifdroid stores is kept on your device. It is kept in a private SQLit
 - Your record of investment buys and sells, including quantity, price, and date
 - Assets: name, description, category, currency, and the value you enter, plus the asset categories you create
 - Totals the app has worked out from these records, and upcoming earnings dates for your reminders
-- App settings, including your base currency, dashboard preferences (section order, card sizes, and which sections are shown or hidden), any API keys you provide, and whether Sifdroid Pro has been purchased
+- App settings, including your base currency, whether amounts are hidden, any API keys you provide, whether Sifdroid Pro has been purchased, and the start date of your free trial if a backup brought in an earlier one
 - Notification preferences
 
-The app also keeps copies of public data it downloads, such as exchange-rate tables and company logos, so that screens still work offline.
+The app also keeps copies of public data it downloads, such as exchange-rate tables and company logos, so that screens still work offline. It keeps the last price it fetched for each stock and coin you follow as well, and shows it in place of a live price if your free trial of Sifdroid Pro ends without a purchase.
 
 None of it is sent to us, and nothing is sent to anyone else except as described in [section 4](#what-leaves). The app does not back up or sync anything to a server. Android's cloud backup is switched off for the app, so none of it is copied to your Google account. If you move to a new phone with a direct device-to-device transfer, Android may copy the app's data across.
 
@@ -62,7 +62,7 @@ When a stock or coin logo is shown, the app also downloads that image directly f
 
 Every request, like any internet connection, also shows the provider your IP address. Because your API keys belong to your own provider accounts, Finnhub, and CoinGecko if you entered a key, can link your lookups to you. Finnhub is based in the United States and CoinGecko in Singapore, and Frankfurter runs on a global network, so requests may be handled outside your country. Your device connects to these providers directly. We do not send them anything ourselves, and we keep nothing from these requests. Each provider decides how long it keeps its own logs. Under EU and UK data protection law, our legal basis for these lookups is our legitimate interest in making the app's features work, including keeping exchange rates current. You can object by writing to us. Price lookups stop when you remove your investments and watchlist items, but the daily exchange-rate download stops only if you stop using the app.
 
-Price lookups are made only when you have added investments or watchlist items, or use a feature that needs them. The latest exchange-rate table is downloaded about once a day when you open the app, even if you only use one currency. Past rates are downloaded only when your records use a currency other than your base currency.
+Price lookups are made only when you have added investments or watchlist items, or use a feature that needs them. If your free trial of Sifdroid Pro ends and you have not bought it, the app stops asking Finnhub and CoinGecko for prices and company details, and shows the last prices it fetched. The one exception is a stock or coin it has never fetched a price for, which it looks up until it gets one. The latest exchange-rate table is downloaded about once a day when you open the app, even if you only use one currency. Past rates are downloaded only when your records use a currency other than your base currency.
 
 Each provider handles the requests it receives under its own terms and privacy practices: see the [Finnhub privacy policy](https://finnhub.io/privacy-policy), the [CoinGecko privacy policy](https://www.coingecko.com/en/privacy), and the [Frankfurter website](https://frankfurter.dev/).
 
@@ -77,7 +77,7 @@ These are the permissions Sifdroid uses, including the ones added by the Google 
 | Permission | Why it is needed |
 |---|---|
 | `INTERNET` | To fetch live prices, exchange rates, and logo images from the providers listed above. Google's Play Billing library also uses it to send Google the billing diagnostics described in [section 6](#analytics). The app makes no other network requests |
-| `POST_NOTIFICATIONS` | To show local reminders of upcoming earnings for the stocks you follow. Every notification is generated on your device; there is no push server |
+| `POST_NOTIFICATIONS` | To show local reminders of upcoming earnings for the stocks you follow, and one reminder two days before your free trial of Sifdroid Pro ends. Every notification is generated on your device; there is no push server |
 | `RECEIVE_BOOT_COMPLETED` | To re-schedule your local reminders after the device restarts |
 | `USE_BIOMETRIC` | For the optional **App lock**. Authentication is handled entirely by Android's `BiometricPrompt`, using your biometric or, as a fallback, your device PIN, pattern, or password. Sifdroid never sees or stores your fingerprint, face, PIN, or passcode |
 | `USE_FINGERPRINT` | Added by the AndroidX biometric library for older Android versions, for the same optional app lock |
@@ -87,7 +87,7 @@ These are the permissions Sifdroid uses, including the ones added by the Google 
 
 Sifdroid requests no location, contacts, camera, or microphone permission. It also requests no storage or media permission: when you export or import a backup, Android's own file picker lets you choose where the file goes or which file to open, and the app is given access to that one file only.
 
-Reminders are delivered through Android's alarm scheduler. The app never requests the exact-alarm permission. On Android 12 and later it uses inexact alarms unless Android itself allows exact ones; on earlier versions it uses the exact scheduling that is available there without any permission.
+Reminders are delivered through Android's alarm scheduler. The app never requests the exact-alarm permission. On Android 12 and later it uses inexact alarms unless Android itself allows exact ones; on earlier versions it uses the exact scheduling that is available there without any permission. The free-trial reminder always uses an inexact alarm.
 
 ## 6. Analytics, advertising, and tracking {#analytics}
 
@@ -97,19 +97,19 @@ The only part of Sifdroid that sends diagnostics anywhere is Google's Play Billi
 
 ## 7. Purchases {#purchases}
 
-Sifdroid is free to install and free to use for everyday budgeting. Some features (investments, assets, and recurring transactions) are unlocked by Sifdroid Pro, an optional in-app purchase. Sifdroid Pro is a single one-time purchase. It is not a subscription, and the app does not show ads.
+Sifdroid is free to install and free to use for everyday budgeting. Some features (investments, assets, and recurring transactions) are unlocked by Sifdroid Pro, an optional in-app purchase. Sifdroid Pro is a single one-time purchase. It is not a subscription, and the app does not show ads. A new install includes a 14-day free trial of Sifdroid Pro.
 
 Google Play Billing processes the payment. Google runs the transaction and keeps a record of what you own, so it can be restored on any device where you are signed in. We never see your card details, and [Google's privacy policy](https://policies.google.com/privacy) governs how Google handles them.
 
-Each time you open Sifdroid, or return to it from the background, it asks Google Play whether you own Sifdroid Pro, so that the right features are available. This check happens whether or not you have bought it, and it is also what the **Restore purchase** button uses after you reinstall the app or move to a new device. If it cannot reach Google Play, the app keeps using the answer it last received. From Google Play the app receives the product's details, such as its price, and whether you own it. The app sends nothing about the purchase to us. Google's sales record is described in [section 2](#what-we-receive). The only purchase information the app itself keeps is whether you own Sifdroid Pro. Google's billing library may briefly hold its own diagnostics on the device before sending them.
+Each time you open Sifdroid, or return to it from the background, it asks Google Play whether you own Sifdroid Pro, so that the right features are available. This check happens whether or not you have bought it, and it is also what the **Restore purchase** button uses after you reinstall the app or move to a new device. If it cannot reach Google Play, the app keeps using the answer it last received. From Google Play the app receives the product's details, such as its price, and whether you own it. The app sends nothing about the purchase to us. Google's sales record is described in [section 2](#what-we-receive). The only purchase information the app itself keeps is whether you own Sifdroid Pro, and the start date of your free trial if you import a backup that has an earlier one. To count the trial, the app reads the date it was installed, which Android records on your device. The trial is worked out on the device. Nothing about it is sent to us or to Google. Google's billing library may briefly hold its own diagnostics on the device before sending them.
 
 The [Terms of Use]({{ '/sifdroid/terms/' | relative_url }}) cover what the purchase includes and how refunds work.
 
 ## 8. Managing and deleting your data {#deletion}
 
-**Export:** You can export your data from **Settings**, under **Data**. The app writes a single `.json` file with all of your data to a location you choose. Your app settings are deliberately left out, so the file never contains your API keys. The app never sends the file to us or to anyone else. If you save it to a cloud service such as Google Drive, that service stores it. It does contain your financial data, so store and share it carefully: anyone who can open it can read it.
+**Export:** You can export your data from **Settings**, under **Data**. The app writes a single `.json` file with all of your data, including the last prices it fetched, to a location you choose. Your app settings are deliberately left out, so the file never contains your API keys. The one exception is the start date of your Sifdroid Pro free trial, so that restoring the file on a new install does not start a new trial. The app never sends the file to us or to anyone else. If you save it to a cloud service such as Google Drive, that service stores it. It does contain your financial data, so store and share it carefully: anyone who can open it can read it.
 
-**Import:** You can restore from a backup file you provide: a `.json` backup, or a `.zip` or CSV backup from an earlier version of the app. Savings goals and photos in an older backup are skipped, since the app no longer has either. Importing replaces the app's current data with the contents of the file.
+**Import:** You can restore from a backup file you provide: a `.json` backup, or a `.zip` or CSV backup from an earlier version of the app. Savings goals and photos in an older backup are skipped, since the app no longer has either. Importing replaces the app's current data with the contents of the file. Two things are merged instead: for saved prices the app keeps the newer one, and for the free trial it keeps the earlier start date.
 
 Clearing the app's data in Android settings, or uninstalling Sifdroid, removes everything it keeps on your device. Your Sifdroid Pro purchase is separate: it belongs to your Google account rather than to the installed app, so it survives uninstalling and can be restored later. Any backup files you exported stay wherever you saved them, and you delete those yourself.
 

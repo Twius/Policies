@@ -8,7 +8,7 @@ nav_order: 2
 # Privacy Policy for Cakebyte
 
 **First published:** 2026-08-29<br>
-**Last updated:** 2026-11-05
+**Last updated:** 2026-12-06
 
 Cakebyte is a firewall app for Android. It lets you allow or block network access for individual apps, block IP addresses and ranges, and look at what your apps have been connecting to. This Privacy Policy explains how it handles your information. "We" and "us" mean Twius, the developer of Cakebyte.
 
@@ -37,14 +37,14 @@ Everything Cakebyte stores is kept on your device. It is kept in a private SQLit
 
 - **Firewall rules:** which apps you have allowed or blocked on Wi-Fi and mobile data
 - **IP blocklist:** the addresses and CIDR ranges you have blocked for all apps, each with an optional label (often the name of the app you blocked it from)
-- **Connection logs:** domains, IP addresses, ports, and timestamps for the connections your apps make
+- **Connection logs:** for each connection an app makes, which app made it, the IP address and, where known, the domain it went to, the port and protocol, when it happened, whether it was over Wi-Fi, mobile data, or roaming, whether it was allowed or blocked and why, whether the domain is on the tracker list, and one technical value from the packet header (its time-to-live, or TTL)
 - **Usage counts:** hourly and daily totals of each app's connections and blocked connections (see [section 8](#deletion))
 - **Firewall alerts:** events like a firewall crash, an automatic restart, a conflict with another VPN app, or a revoked permission
 - **Pro status:** when your trial started and whether you own Cakebyte Pro
-- **App settings:** your preferences, such as recovery behaviour, roaming behaviour, **Activity logging**, **Keep history for**, **Keep awake for streaming**, and App Lock
+- **App settings:** your preferences, such as recovery behaviour, roaming behaviour, **Activity logging**, **Keep history for**, **Keep awake for streaming**, App Lock, and which view you last used on an app's page. Alongside them, whether you left the firewall on, so it can start again after a reboot or if Android stops it, and when you last opened the alerts, so the bell can show how many are new
 - **Tracker list:** the copy you downloaded, if you have updated the tracker list (see [section 4](#what-leaves))
 
-To show you your apps, Cakebyte reads the list of apps installed on your device and keeps a rule entry for each one. That list never leaves the device.
+To show you your apps, Cakebyte reads the list of apps installed on your device and keeps a rule entry for each one. When you open an app's **App info** page, it also reads that app's version, when it was installed and last updated, and which permissions it asks for and which of them it has been given. It shows these on the page and does not save them. None of this leaves the device.
 
 None of it is sent to us, and nothing is sent to anyone else except as described in [section 4](#what-leaves). The app does not back up or sync anything to a server. Android's cloud backup is switched off for the app, so none of it is copied to your Google account. If you move to a new phone with a direct device-to-device transfer, Android may copy the app's data across.
 
@@ -60,7 +60,7 @@ Cakebyte bundles a copy of the [StevenBlack/hosts](https://github.com/StevenBlac
 
 | Permission | Why it is needed |
 |---|---|
-| `QUERY_ALL_PACKAGES` | To display the full list of installed apps so you can set firewall rules for each one |
+| `QUERY_ALL_PACKAGES` | To display the full list of installed apps so you can set firewall rules for each one, and to show an app's details and permissions on its **App info** page |
 | `BIND_VPN_SERVICE` | To intercept network traffic locally on-device for firewall enforcement |
 | `BIND_QUICK_SETTINGS_TILE` | To show the optional Quick Settings tile that turns the firewall on and off |
 | `INTERNET` | To forward the traffic your apps send, once the firewall has allowed it, and to download the tracker list when you update it. Google's billing library also uses it to send its diagnostics (see [section 6](#analytics)). Cakebyte sends none of your data anywhere |
@@ -71,7 +71,7 @@ Cakebyte bundles a copy of the [StevenBlack/hosts](https://github.com/StevenBlac
 | `ACCESS_NETWORK_STATE` | To detect when you switch between Wi-Fi and mobile data |
 | `CHANGE_NETWORK_STATE` | Android requires it before the firewall service can use the connected-device foreground-service type |
 | `WAKE_LOCK` | To keep packet forwarding responsive while the screen is off so background streaming does not stall, when **Keep awake for streaming** is on |
-| `USE_BIOMETRIC` | To unlock the app with your fingerprint, face, or device PIN, pattern, or password when the optional App Lock (**Settings > Security > Require unlock**) is on. Android does the authentication itself; Cakebyte never receives or stores your biometric data |
+| `USE_BIOMETRIC` | To unlock the app with your fingerprint, face, or device PIN, pattern, or password when the optional App Lock (**Settings > Privacy & security > Require unlock**) is on. Android does the authentication itself; Cakebyte never receives or stores your biometric data |
 | `com.android.vending.BILLING` | To process the optional one-time in-app purchase that unlocks Pro features, through Google Play |
 | `com.cakebyte.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Added by the AndroidX core library. It is private to Cakebyte and only stops other apps from sending it internal messages |
 
@@ -85,7 +85,7 @@ The only part of Cakebyte that sends diagnostics anywhere is Google's Play Billi
 
 ## 7. Purchases {#purchases}
 
-The firewall itself is free and stays free. Cakebyte Pro adds the detailed connection log, per-app statistics, the alert history, and the IP blocklist, and you get a 14-day trial before deciding. Cakebyte Pro is a single one-time purchase. It is not a subscription, and the app does not show ads.
+The firewall itself is free and stays free. Cakebyte Pro adds the detailed connection log, per-app statistics, the alert history, the IP blocklist, and the **App info** page that shows each app's permissions. You get a 14-day trial before deciding. Cakebyte Pro is a single one-time purchase. It is not a subscription, and the app does not show ads.
 
 Google Play Billing processes the payment. Google runs the transaction and keeps a record of what you own, so it can be restored on any device where you are signed in. We never see your card details, and [Google's privacy policy](https://policies.google.com/privacy) governs how Google handles them.
 
@@ -97,9 +97,9 @@ The [Terms of Use]({{ '/cakebyte/terms/' | relative_url }}) cover what the purch
 
 Connection logging is on by default. Turn off **Activity logging** in settings and the app stops recording connections altogether.
 
-Connection logs are deleted automatically once a day after they pass the period set under **Keep history for** (7 days by default). If you choose **Forever**, logs older than 30 days are still deleted once they take up more than 500 MB. Alerts are kept until you delete them or clear the app's data. You can also wipe the connection logs at any time with **Clear all data now** in settings. Cakebyte Pro users, and anyone still in the trial, can delete the alert history on the Alerts screen. Logs belonging to an app you uninstall are removed automatically the next time you open the app list or start the firewall.
+Connection logs are deleted automatically once a day after they pass the period set under **Keep history for** (7 days by default). If you choose **Forever**, logs older than 30 days are still deleted once they take up more than 500 MB. Alerts are kept until you delete them or clear the app's data. You can also wipe all connection logs at any time with **Clear all data** in settings. Cakebyte Pro users, and anyone still in the trial, can also delete selected connections or sites on an app's page, all of an app's recorded connections or just those from one hour on the Activity screen, and selected alerts on the Alerts screen. Logs belonging to an app you uninstall are removed automatically, at the latest the next time you open the app list or start the firewall.
 
-One thing that wipe does not cover: the per-app counts your connection logs are rolled up into. There are two of these: an hourly one, kept for 60 days, and a daily one, which is not pruned at all. Each row holds an app's package name, which hour or day it covers, how many connections that app made, and how many were blocked. Neither contains domains, addresses, or anything about what a single connection was for. They stay on your device like everything else.
+One thing none of these deletions cover: the per-app counts your connection logs are rolled up into. There are two of these: an hourly one, kept for 60 days, and a daily one, which is not pruned at all. Each row holds an app's package name, which hour or day it covers, how many connections that app made, and how many were blocked. Neither contains domains, addresses, or anything about what a single connection was for. They stay on your device like everything else.
 
 Turning **Activity logging** off stops the roll-ups too, not only the connection logs. While it is off, no connections are recorded and nothing is aggregated. Alerts are still kept, and automatic cleanup pauses.
 
@@ -121,7 +121,7 @@ Cakebyte is not directed to children under 13, or under the minimum age that app
 
 Your data lives in the app's private storage, which Android keeps sandboxed from other apps.
 
-App Lock is an optional extra, switched on with **Settings > Security > Require unlock**. When it is on, Cakebyte asks for authentication when you open it, and again if it has sat in the background for more than about 30 seconds, so someone holding your unlocked phone cannot change your firewall rules or read your connection logs. It ships off by default.
+App Lock is an optional extra, switched on with **Settings > Privacy & security > Require unlock**. When it is on, Cakebyte asks for authentication when you open it, and again if it has sat in the background for more than about 30 seconds, so someone holding your unlocked phone cannot change your firewall rules or read your connection logs. It ships off by default.
 
 Android handles the authentication itself, through its biometric and device-credential APIs. Cakebyte stores no credentials and never sees your fingerprint or face data. While App Lock is on, the app also hides its contents from the recents screen.
 

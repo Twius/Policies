@@ -8,7 +8,7 @@ nav_order: 3
 # Terms of Use for Cakebyte
 
 **First published:** 2026-09-15<br>
-**Last updated:** 2026-10-07
+**Last updated:** 2026-12-06
 
 These Terms of Use ("Terms") cover your use of the Cakebyte Android app ("Cakebyte", "the app"). "We" and "us" mean Twius, the developer of Cakebyte. Cakebyte is a no-root firewall. It uses Android's `VpnService` API to open a local tunnel on your device, then allows or blocks the traffic your apps send based on rules you set.
 
@@ -60,7 +60,7 @@ Cakebyte applies your rules by inspecting packets on the device. A blocked DNS q
 - Android routes some traffic outside the tunnel. The operating system's own traffic, parts of some carrier services, and certain system components are not covered by it.
 - Cakebyte only forwards TCP and UDP, so anything else, such as ping, fails even for apps you allowed.
 - Android may stop the app. Battery optimisation, a manufacturer's power management, or a crash will all do it, and while the app is not running your traffic flows as normal, unless you use **Always-on VPN (Android)** (see [section 5](#blocking-breaks)).
-- Working out which app owns a connection relies on Android APIs that are not always accurate or available, and a connection Cakebyte cannot match to an app is let through.
+- Working out which app owns a connection relies on Android APIs that are not always accurate or available, and a connection Cakebyte cannot match to an app is let through, unless its address is on your IP blocklist.
 - Another VPN app, a work profile, or a device policy can take priority over it.
 
 **If a connection getting through would put you at real risk, do not rely on Cakebyte alone.** It controls how ordinary apps behave. It will not stop software that is deliberately trying to get around it.
@@ -75,7 +75,7 @@ Two cases deserve extra thought.
 
 **Emergency features:** Blocking system apps, messaging apps, or location services can interfere with emergency alerts, emergency location, or your ability to reach someone when you need to. Emergency calls over the mobile network do not go through this app, but anything that reaches help over the internet does. Think carefully before blocking something you might need in an emergency.
 
-**Always-on VPN (Android):** This option under **Firewall recovery** hands over to Android's always-on VPN setting with "Block connections without VPN" turned on. While that is on, your device has no internet whenever Cakebyte is not running, including after a crash, during an app update, or when you turn the firewall off in Cakebyte. That is what the setting is meant to do. You turn it on and off in Android's VPN settings, not in Cakebyte.
+**Always-on VPN (Android):** This option under **If the firewall stops** hands over to Android's always-on VPN setting with "Block connections without VPN" turned on. While that is on, your device has no internet whenever Cakebyte is not running, including after a crash, during an app update, or when you turn the firewall off in Cakebyte. That is what the setting is meant to do. You turn it on and off in Android's VPN settings, not in Cakebyte.
 
 ## 6. The tracker list {#tracker-list}
 
@@ -97,11 +97,11 @@ That has a consequence: **if you lose your device, it is damaged beyond repair, 
 
 You can clear connection logs from inside the app whenever you want, and you can turn logging off entirely. Connection logs show what your apps talk to, which can reveal a lot about you. Anyone who can get into your phone can read them.
 
-Keeping your device secure is up to you. App Lock (**Settings > Security > Require unlock**) adds a layer on top of your screen lock, but it does not replace one.
+Keeping your device secure is up to you. App Lock (**Settings > Privacy & security > Require unlock**) adds a layer on top of your screen lock, but it does not replace one.
 
 ## 9. Purchases {#purchases}
 
-The firewall itself is free and stays free. The detailed connection log, per-app statistics, the alert history, and the IP blocklist are part of a paid unlock called Cakebyte Pro, and you get a free 14-day trial first. If the trial ends without a purchase, IP addresses you blocked stay blocked, but you need Cakebyte Pro to see or remove them. Cakebyte Pro is a single one-time purchase, not a subscription, and it does not renew.
+The firewall itself is free and stays free. The detailed connection log, per-app statistics, the alert history, the IP blocklist, and the **App info** page that shows each app's permissions are part of a paid unlock called Cakebyte Pro, and you get a free 14-day trial first. If the trial ends without a purchase, IP addresses you blocked stay blocked, but you need Cakebyte Pro to see or remove them. Cakebyte Pro is a single one-time purchase, not a subscription, and it does not renew.
 
 - Google Play handles the payment, not us. We never see your card details.
 - Within 48 hours of buying, you can ask Google Play for a refund. After that, contact us. We will refund you where the law requires, for example if Cakebyte Pro does not work as described.
@@ -115,7 +115,7 @@ If something you bought does not unlock, try **Restore purchase** on **Settings 
 
 Cakebyte includes open-source software written by other people: mainly Google's AndroidX and Jetpack Compose libraries, Kotlin and its coroutines library from JetBrains, and Okio from Square, all under the Apache License 2.0, and the StevenBlack/hosts blocklist under the MIT License. Google's Play Billing library and the Google Play services components it uses are not open source. Google provides them under its own terms, the Android Software Development Kit License. Some smaller libraries that come with them, such as Google's event-reporting library, are open source under the Apache License 2.0. Each component keeps its own licence, and nothing in these Terms takes away a right those licences give you.
 
-The list of components and their licence texts are in the app under **Settings > About > Open source licenses**.
+The list of components and their licence texts are in the app under **Settings > More > Open source licenses**.
 
 ## 11. No affiliation {#no-affiliation}
 

@@ -8,7 +8,7 @@ nav_order: 5
 # Terms of Use for framelad
 
 **First published:** 2026-09-15<br>
-**Last updated:** 2026-10-07
+**Last updated:** 2026-12-13
 
 These Terms of Use ("Terms") cover your use of the framelad Android app ("framelad", "the app"). "We" and "us" mean Twius, the developer of framelad. framelad is a tool for RNG (random number generation) manipulation, built on the open-source mGBA emulation core. It runs ROM files that you provide, entirely on your device.
 
@@ -34,7 +34,7 @@ framelad is **licensed to you, not sold**. You get a non-exclusive, non-transfer
 You may not:
 
 - redistribute, resell, sublicense, rent, or lend the app;
-- reverse engineer, decompile, or disassemble the app, or otherwise try to get at its source code, unless the law says you may or the licence of an open-source component inside the app allows it (see [section 9](#open-source));
+- reverse engineer or disassemble the app, or otherwise try to get at its source code, unless the law says you may or the licence of an open-source component inside the app allows it (see [section 9](#open-source));
 - remove or hide any copyright, licence, or attribution notice.
 
 framelad and its source code are proprietary, except for the open-source components described in [section 9](#open-source). Copyright (c) 2026 Twius. All rights reserved.
@@ -95,7 +95,7 @@ framelad is a paid app. You pay once, through Google Play.
 
 ## 9. Open-source components {#open-source}
 
-framelad includes open-source software written by other people: most significantly the mGBA emulation core, which is licensed under the Mozilla Public License 2.0, along with Google's AndroidX and Jetpack Compose libraries and Kotlin and its coroutines library from JetBrains, under the Apache License 2.0. Each component keeps its own licence, and nothing in these Terms takes away a right those licences give you. The source code of the mGBA files, at the exact version framelad uses, is available from the [mGBA project](https://github.com/mgba-emu/mgba/tree/92621ea01d7a809b0cd3b1a687f30f0ea8db7c7a).
+framelad includes open-source software written by other people: most significantly the mGBA emulation core, which is licensed under the Mozilla Public License 2.0, and the small inih file parser that comes with mGBA's source, under the BSD 3-Clause License, along with Google's AndroidX and Jetpack Compose libraries and Kotlin and its coroutines library from JetBrains, under the Apache License 2.0. Each component keeps its own licence, and nothing in these Terms takes away a right those licences give you. The source code of the mGBA files, at the exact version framelad uses, is available from the [mGBA project](https://github.com/mgba-emu/mgba/tree/92621ea01d7a809b0cd3b1a687f30f0ea8db7c7a).
 
 The list of components and their licence texts are in the app under **☰ > System > About > Open source licences**, which you can open while a game is running.
 

@@ -43,7 +43,7 @@ Everything Tunebun stores is kept on your device, nearly all of it in the app's 
 - **Auto EQ results:** for each song it checked, the genre, the adjustment it worked out, whether the song changes a lot, and when the file last changed
 - **Shuffled folders and playlists:** the 20 you shuffled most recently, and when
 - **App settings:** your preferences, such as theme, shuffle and repeat, subtitle look and languages, the folders you hid or chose to show, the playlist you last added to, and the sound new devices start with. They include the color themes you made and the stickers you put on the cover, with their place, size, and turn, and whether they wiggle. Alongside them, a few small notes, such as whether Tunebun has already asked for access to your music and videos
-- **Subtitle folders and files:** which ones you let Tunebun read. Android keeps this list for the app
+- **Subtitle folders and files:** which ones you let Tunebun read, which Android keeps track of for the app, and which subtitle files you picked for each video and when
 - **Tunebun Pro:** when your free trial started and whether it has ended, whether Google Play last said that you own Tunebun Pro, and which of the cards about Pro you have already seen
 
 Tunebun reads your music and videos, with their titles, artists, covers, and thumbnails, through Android's media library, and copies none of them. Covers and thumbnails are held in memory only while the app runs.
@@ -52,7 +52,7 @@ Tunebun reads your music and videos, with their titles, artists, covers, and thu
 
 **Files you open:** A song or video you open from another app, or with **Open a file**, plays without being recorded. If Tunebun recognises it as one from your library, it treats it like any other song or video there.
 
-**Playlist files:** **Save as file** writes the playlist's name and each song's title, artist, length, and file location to one file, in a place you pick. When you open a playlist file, Tunebun reads it once to make the playlist. It keeps no access to either file.
+**Playlist files:** **Save as file** writes the playlist's name and each song's title, artist, length, and file location to one file, in a place you pick. If you save it to a cloud service such as Google Drive, that service stores it. When you open a playlist file, Tunebun reads it once to make the playlist. It keeps no access to either file.
 
 None of it is sent to us, and nothing is sent to anyone else except as described in [section 4](#what-leaves). The app does not back up or sync anything to a server. Android's cloud backup is switched off for the app, so none of it is copied to your Google account. Android's direct transfer from an old phone to a new one is switched off for it too.
 
@@ -62,7 +62,7 @@ Tunebun sends nothing to us, and it contacts no server, ours or anyone else's. I
 
 **Google Play:** Tunebun asks the Google Play Store app on your phone whether you own Tunebun Pro, and that app handles the purchase if you make one. The Play Store app goes online for this. Tunebun itself stays offline. [Section 7](#purchases) describes it.
 
-**What is playing:** Like any music app, Tunebun tells Android what is playing: the title, and for a song its artist, album, and cover. For music, it also hands over the queue. Android shows this on the lock screen and in its media controls. It also reaches devices you connect, such as Bluetooth headphones, speakers, and cars, and apps you gave access to your notifications, such as a smartwatch app. Those devices and apps handle it under their own privacy terms.
+**What is playing:** Like any music app, Tunebun tells Android what is playing: the title, and for a song its artist, album, and cover. For music, it also hands over the queue. Android shows this on the lock screen and in its media controls. It also reaches devices you connect, such as Bluetooth headphones, speakers, and cars, and apps you gave access to your notifications, such as a smartwatch app. If you use a Tunebun widget, your home screen app gets the title, artist, and cover too, so it can show them. Those devices and apps handle it under their own privacy terms.
 
 **Android Auto and voice:** Two Google apps on your phone can read your music library through Tunebun: Android Auto, which shows it on the car's screen, and the Google app, which handles voice. They can receive:
 
